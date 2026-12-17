@@ -21,6 +21,12 @@ echo "[INFO][ENV] Croc root: $CROC_ROOT"
 export PROJ_NAME="${PROJ_NAME:-croc}"
 export TOP_DESIGN="${TOP_DESIGN:-croc_chip}"
 
+# Maximum number of CPU cores any tool of the flow may use (OpenROAD threads,
+# Yosys/ABC and slang threads, Verilator build jobs); override for bigger hosts.
+export NUM_THREADS="${NUM_THREADS:-2}"
+export YOSYS_MAX_THREADS="${YOSYS_MAX_THREADS:-$NUM_THREADS}"
+export OMP_NUM_THREADS="${OMP_NUM_THREADS:-$NUM_THREADS}"
+
 # KLayout tooling comes from the pinned IHP SG13CMOS5L submodule
 export KLAYOUT_PATH="$CROC_ROOT/ihp13/sg13cmos5l/libs.tech/klayout"
 export KLAYOUT_TECH="sg13cmos5l"

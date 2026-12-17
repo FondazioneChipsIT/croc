@@ -43,6 +43,11 @@ utl::report "###################################################################
 utl::report "# 04-01: Global Route"
 utl::report "###############################################################################"
 
+# Reserve 30% of the Metal2-Metal4 capacity for detailed routing (pin access on
+# the Metal1-only EZ130 cells), so global routing spreads wires out of hot spots
+# and uses Metal4 instead of overfilling Metal2/Metal3 (same as LibreLane's
+# default GRT_ADJUSTMENT 0.3)
+set_global_routing_layer_adjustment Metal2-Metal4 0.30
 # Reduce TM1 to avoid too much routing there (bigger tracks -> bad for routing)
 set_global_routing_layer_adjustment TopMetal1 0.20
 set_routing_layers -signal Metal2-TopMetal1 -clock Metal2-TopMetal1
@@ -99,12 +104,15 @@ utl::report "###################################################################
 repair_antennas -ratio_margin 30 -iterations 5
 
 utl::report "Detailed route"
-set_thread_count 8
+# all NUM_THREADS cores: the main thread only waits for the routing workers
+set_thread_count $num_threads
 detailed_route -output_drc ${report_dir}/04_${proj_name}_route_drc.rpt \
                -drc_report_iter_step 5 \
                -save_guide_updates \
                -clean_patches \
                -verbose 1
+# back to the OpenSTA thread count for the timing reports (startup.tcl)
+set_thread_count $sta_threads
 
 utl::report "Saving detailed route"
 # the parasitics from before the detailed route are stale, use the routed wires

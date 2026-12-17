@@ -25,7 +25,8 @@ yosys plugin -i slang.so
 yosys read_slang --top $top_design -f $sv_flist \
         --cmd-rename +define,+define \
         --keep-hierarchy \
-        --allow-use-before-declare
+        --allow-use-before-declare \
+        --threads [expr {[info exists ::env(NUM_THREADS)] ? $::env(NUM_THREADS) : 2}]
 
 # preserve hierarchy of selected modules/instances
 # 't' means type as in select all instances of this type/module

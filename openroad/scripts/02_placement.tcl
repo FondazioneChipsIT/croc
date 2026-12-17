@@ -64,7 +64,8 @@ utl::report "###################################################################
 utl::report "# 02-02: Global Placement"
 utl::report "###############################################################################"
 
-set_thread_count 8
+# timing-driven placement runs OpenSTA: one thread less than NUM_THREADS (startup.tcl)
+set_thread_count $sta_threads
 
 # global_placement parameters:
 # density:            In every part of the chip, about N% of the area is occupied by standard cells
@@ -73,9 +74,15 @@ set_thread_count 8
 #                     too early -> very dense regions, too late -> little to no effect
 # timing_driven:      Prioritize near-critical timing paths (reduce their length)
 
+# Target density 0.50: with only Metal2-Metal4 (+TopMetal1) for signals and all
+# EZ130 pins on Metal1, 0.70 packed the core logic so tightly that detailed
+# routing needed hours (and >60 iterations) to clear the last Metal2 shorts;
+# the core has plenty of room (~27% utilization), so spread the cells out.
+set place_density 0.50
+
 # Rough placement to get parasitics from steiner-tree estimate so we can run repair_timing
 utl::report "Global Placement (1)"
-global_placement -density 0.70
+global_placement -density $place_density
 report_metrics "02-02_${proj_name}.gpl1"
 report_image "02-02_${proj_name}.gpl1" true true
 save_checkpoint 02-02_${proj_name}.gpl1
@@ -84,7 +91,14 @@ save_checkpoint 02-02_${proj_name}.gpl1
 # (with the default clock_power_weight 0 nothing is merged)
 # All merged flops of a module must share one reset net (true for croc)
 utl::report "Cluster flops"
-cluster_flops -clock_power_weight 5
+# -clock_power_weight only exists in newer OpenROAD (IIC-OSIC-TOOLS 2026.09);
+# older versions (2026.04) do not have it and, with their defaults, merge
+# no flops at all (the design stays with 1-bit flops).
+if {[string match "*-clock_power_weight*" $sta::cmd_args(cluster_flops)]} {
+  cluster_flops -clock_power_weight 5
+} else {
+  cluster_flops
+}
 report_metrics "02-02_${proj_name}.gpl1_mbff"
 save_checkpoint 02-02_${proj_name}.gpl1_mbff
 
@@ -100,7 +114,7 @@ save_checkpoint 02-02_${proj_name}.gpl1_repaired
 
 # Actual global placement with routability and timing driven
 utl::report "Global Placement (2)"
-global_placement -density 0.70 \
+global_placement -density $place_density \
                  -routability_driven \
                  -routability_check_overflow 0.30 \
                  -timing_driven

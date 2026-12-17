@@ -2,9 +2,9 @@
 +++ b/ez130_8t.v
 @@ -1,3 +1,10 @@
 +// Modified for Croc by Philippe Sauter for Verilator compatibility:
-+// the delayed timing-check signals are tied to their inputs and DFFQX1/DFFRQX1
-+// use a behavioral flop with nonblocking assignment instead of the UDP, whose
-+// blocking-assignment lowering races in flop chains (VERILATOR only).
++// the delayed timing-check signals are tied to their inputs and the DFFQX*/DFFRQX*
++// flops use a behavioral flop with nonblocking assignment instead of the UDP,
++// whose blocking-assignment lowering races in flop chains (VERILATOR only).
 +// Copyright (c) 2026 ETH Zurich and University of Bologna.
 +// SPDX-License-Identifier: Apache-2.0
 +
@@ -133,7 +133,7 @@
  
  	// Timing
  
-@@ -2414,7 +2464,11 @@
+@@ -2414,14 +2464,25 @@
  	output Q;
  	input D, CK;
  	reg notifier;
@@ -145,7 +145,21 @@
  
  	// Function
  	wire int_fwire_IQ, xcr_0;
-@@ -2452,7 +2506,11 @@
+ 
++`ifdef VERILATOR
++	reg int_q;
++	always @(posedge CK)
++		int_q <= D;
++	assign Q = int_q;
++`else
+ 	altos_dff_err (xcr_0, delayed_CK, delayed_D);
+ 	altos_dff (int_fwire_IQ, notifier, delayed_CK, delayed_D, xcr_0);
+ 	buf (Q, int_fwire_IQ);
++`endif
+ 
+ 	// Timing
+ 
+@@ -2452,14 +2513,25 @@
  	output Q;
  	input D, CK;
  	reg notifier;
@@ -157,7 +171,21 @@
  
  	// Function
  	wire int_fwire_IQ, xcr_0;
-@@ -2490,7 +2548,11 @@
+ 
++`ifdef VERILATOR
++	reg int_q;
++	always @(posedge CK)
++		int_q <= D;
++	assign Q = int_q;
++`else
+ 	altos_dff_err (xcr_0, delayed_CK, delayed_D);
+ 	altos_dff (int_fwire_IQ, notifier, delayed_CK, delayed_D, xcr_0);
+ 	buf (Q, int_fwire_IQ);
++`endif
+ 
+ 	// Timing
+ 
+@@ -2490,14 +2562,25 @@
  	output Q;
  	input D, CK;
  	reg notifier;
@@ -169,7 +197,21 @@
  
  	// Function
  	wire int_fwire_IQ, xcr_0;
-@@ -2528,7 +2590,11 @@
+ 
++`ifdef VERILATOR
++	reg int_q;
++	always @(posedge CK)
++		int_q <= D;
++	assign Q = int_q;
++`else
+ 	altos_dff_err (xcr_0, delayed_CK, delayed_D);
+ 	altos_dff (int_fwire_IQ, notifier, delayed_CK, delayed_D, xcr_0);
+ 	buf (Q, int_fwire_IQ);
++`endif
+ 
+ 	// Timing
+ 
+@@ -2528,14 +2611,25 @@
  	output Q;
  	input D, CK;
  	reg notifier;
@@ -181,7 +223,21 @@
  
  	// Function
  	wire int_fwire_IQ, xcr_0;
-@@ -2566,7 +2632,11 @@
+ 
++`ifdef VERILATOR
++	reg int_q;
++	always @(posedge CK)
++		int_q <= D;
++	assign Q = int_q;
++`else
+ 	altos_dff_err (xcr_0, delayed_CK, delayed_D);
+ 	altos_dff (int_fwire_IQ, notifier, delayed_CK, delayed_D, xcr_0);
+ 	buf (Q, int_fwire_IQ);
++`endif
+ 
+ 	// Timing
+ 
+@@ -2566,14 +2660,25 @@
  	output Q;
  	input D, CK;
  	reg notifier;
@@ -193,7 +249,21 @@
  
  	// Function
  	wire int_fwire_IQ, xcr_0;
-@@ -2604,7 +2674,11 @@
+ 
++`ifdef VERILATOR
++	reg int_q;
++	always @(posedge CK)
++		int_q <= D;
++	assign Q = int_q;
++`else
+ 	altos_dff_err (xcr_0, delayed_CK, delayed_D);
+ 	altos_dff (int_fwire_IQ, notifier, delayed_CK, delayed_D, xcr_0);
+ 	buf (Q, int_fwire_IQ);
++`endif
+ 
+ 	// Timing
+ 
+@@ -2604,7 +2709,11 @@
  	output Q0, Q1;
  	input D0, D1, RB, CK;
  	reg notifier;
@@ -205,7 +275,7 @@
  	// Missing function for pin Q1
  
  	// Function
-@@ -2668,7 +2742,11 @@
+@@ -2668,7 +2777,11 @@
  	output Q0, Q1;
  	input D0, D1, RB, CK;
  	reg notifier;
@@ -217,7 +287,7 @@
  	// Missing function for pin Q1
  
  	// Function
-@@ -2732,7 +2810,11 @@
+@@ -2732,7 +2845,11 @@
  	output Q0, Q1;
  	input D0, D1, RB, CK;
  	reg notifier;
@@ -229,7 +299,7 @@
  	// Missing function for pin Q1
  
  	// Function
-@@ -2796,7 +2878,11 @@
+@@ -2796,7 +2913,11 @@
  	output Q0, Q1;
  	input D0, D1, RB, CK;
  	reg notifier;
@@ -241,7 +311,7 @@
  	// Missing function for pin Q1
  
  	// Function
-@@ -2860,7 +2946,11 @@
+@@ -2860,7 +2981,11 @@
  	output Q0, Q1, Q2, Q3;
  	input D0, D1, D2, D3, RB, CK;
  	reg notifier;
@@ -253,7 +323,7 @@
  	// Missing function for pin Q1
  	// Missing function for pin Q2
  	// Missing function for pin Q3
-@@ -2956,7 +3046,11 @@
+@@ -2956,7 +3081,11 @@
  	output Q0, Q1, Q2, Q3;
  	input D0, D1, D2, D3, RB, CK;
  	reg notifier;
@@ -265,7 +335,7 @@
  	// Missing function for pin Q1
  	// Missing function for pin Q2
  	// Missing function for pin Q3
-@@ -3052,7 +3146,11 @@
+@@ -3052,7 +3181,11 @@
  	output Q0, Q1, Q2, Q3;
  	input D0, D1, D2, D3, RB, CK;
  	reg notifier;
@@ -277,7 +347,7 @@
  	// Missing function for pin Q1
  	// Missing function for pin Q2
  	// Missing function for pin Q3
-@@ -3148,7 +3246,11 @@
+@@ -3148,7 +3281,11 @@
  	output Q0, Q1, Q2, Q3;
  	input D0, D1, D2, D3, RB, CK;
  	reg notifier;
@@ -289,7 +359,7 @@
  	// Missing function for pin Q1
  	// Missing function for pin Q2
  	// Missing function for pin Q3
-@@ -3244,15 +3346,27 @@
+@@ -3244,15 +3381,27 @@
  	output Q;
  	input D, RB, CK;
  	reg notifier;
@@ -317,7 +387,7 @@
  
  	// Timing
  
-@@ -3305,7 +3419,11 @@
+@@ -3305,15 +3454,27 @@
  	output Q;
  	input D, RB, CK;
  	reg notifier;
@@ -329,7 +399,23 @@
  
  	// Function
  	wire int_fwire_IQ, int_fwire_r, xcr_0;
-@@ -3366,7 +3484,11 @@
+ 
++`ifdef VERILATOR
++	reg int_q;
++	always @(posedge CK or negedge RB)
++		if (!RB) int_q <= 1'b0;
++		else int_q <= D;
++	assign Q = int_q;
++`else
+ 	not (int_fwire_r, delayed_RB);
+ 	altos_dff_r_err (xcr_0, delayed_CK, delayed_D, int_fwire_r);
+ 	altos_dff_r (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r, xcr_0);
+ 	buf (Q, int_fwire_IQ);
++`endif
+ 
+ 	// Timing
+ 
+@@ -3366,15 +3527,27 @@
  	output Q;
  	input D, RB, CK;
  	reg notifier;
@@ -341,7 +427,23 @@
  
  	// Function
  	wire int_fwire_IQ, int_fwire_r, xcr_0;
-@@ -3427,7 +3549,11 @@
+ 
++`ifdef VERILATOR
++	reg int_q;
++	always @(posedge CK or negedge RB)
++		if (!RB) int_q <= 1'b0;
++		else int_q <= D;
++	assign Q = int_q;
++`else
+ 	not (int_fwire_r, delayed_RB);
+ 	altos_dff_r_err (xcr_0, delayed_CK, delayed_D, int_fwire_r);
+ 	altos_dff_r (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r, xcr_0);
+ 	buf (Q, int_fwire_IQ);
++`endif
+ 
+ 	// Timing
+ 
+@@ -3427,15 +3600,27 @@
  	output Q;
  	input D, RB, CK;
  	reg notifier;
@@ -353,7 +455,23 @@
  
  	// Function
  	wire int_fwire_IQ, int_fwire_r, xcr_0;
-@@ -3488,7 +3614,11 @@
+ 
++`ifdef VERILATOR
++	reg int_q;
++	always @(posedge CK or negedge RB)
++		if (!RB) int_q <= 1'b0;
++		else int_q <= D;
++	assign Q = int_q;
++`else
+ 	not (int_fwire_r, delayed_RB);
+ 	altos_dff_r_err (xcr_0, delayed_CK, delayed_D, int_fwire_r);
+ 	altos_dff_r (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r, xcr_0);
+ 	buf (Q, int_fwire_IQ);
++`endif
+ 
+ 	// Timing
+ 
+@@ -3488,15 +3673,27 @@
  	output Q;
  	input D, RB, CK;
  	reg notifier;
@@ -365,7 +483,23 @@
  
  	// Function
  	wire int_fwire_IQ, int_fwire_r, xcr_0;
-@@ -3549,7 +3679,11 @@
+ 
++`ifdef VERILATOR
++	reg int_q;
++	always @(posedge CK or negedge RB)
++		if (!RB) int_q <= 1'b0;
++		else int_q <= D;
++	assign Q = int_q;
++`else
+ 	not (int_fwire_r, delayed_RB);
+ 	altos_dff_r_err (xcr_0, delayed_CK, delayed_D, int_fwire_r);
+ 	altos_dff_r (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r, xcr_0);
+ 	buf (Q, int_fwire_IQ);
++`endif
+ 
+ 	// Timing
+ 
+@@ -3549,15 +3746,27 @@
  	output Q;
  	input D, RB, CK;
  	reg notifier;
@@ -377,7 +511,23 @@
  
  	// Function
  	wire int_fwire_IQ, int_fwire_r, xcr_0;
-@@ -3610,7 +3744,11 @@
+ 
++`ifdef VERILATOR
++	reg int_q;
++	always @(posedge CK or negedge RB)
++		if (!RB) int_q <= 1'b0;
++		else int_q <= D;
++	assign Q = int_q;
++`else
+ 	not (int_fwire_r, delayed_RB);
+ 	altos_dff_r_err (xcr_0, delayed_CK, delayed_D, int_fwire_r);
+ 	altos_dff_r (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r, xcr_0);
+ 	buf (Q, int_fwire_IQ);
++`endif
+ 
+ 	// Timing
+ 
+@@ -3610,7 +3819,11 @@
  	output Q, QB;
  	input D, RB, CK;
  	reg notifier;
@@ -389,7 +539,7 @@
  
  	// Function
  	wire int_fwire_IQ, int_fwire_IQB, int_fwire_r;
-@@ -3682,7 +3820,11 @@
+@@ -3682,7 +3895,11 @@
  	output Q, QB;
  	input D, RB, CK;
  	reg notifier;
@@ -401,7 +551,7 @@
  
  	// Function
  	wire int_fwire_IQ, int_fwire_IQB, int_fwire_r;
-@@ -3754,7 +3896,11 @@
+@@ -3754,7 +3971,11 @@
  	output Q, QB;
  	input D, RB, CK;
  	reg notifier;
@@ -413,7 +563,7 @@
  
  	// Function
  	wire int_fwire_IQ, int_fwire_IQB, int_fwire_r;
-@@ -3826,7 +3972,11 @@
+@@ -3826,7 +4047,11 @@
  	output Q, QB;
  	input D, RB, CK;
  	reg notifier;
@@ -425,7 +575,7 @@
  
  	// Function
  	wire int_fwire_IQ, int_fwire_IQB, int_fwire_r;
-@@ -3898,7 +4048,11 @@
+@@ -3898,7 +4123,11 @@
  	output Q, QB;
  	input D, RB, CK;
  	reg notifier;
@@ -437,7 +587,7 @@
  
  	// Function
  	wire int_fwire_IQ, int_fwire_IQB, int_fwire_r;
-@@ -3970,7 +4124,11 @@
+@@ -3970,7 +4199,11 @@
  	output Q, QB;
  	input D, RB, CK;
  	reg notifier;
@@ -449,7 +599,7 @@
  
  	// Function
  	wire int_fwire_IQ, int_fwire_IQB, int_fwire_r;
-@@ -4337,7 +4495,11 @@
+@@ -4337,7 +4570,11 @@
  	output Q;
  	input D, CK;
  	reg notifier;
@@ -461,7 +611,7 @@
  
  	// Function
  	wire int_fwire_clk, int_fwire_IQ;
-@@ -4374,7 +4536,11 @@
+@@ -4374,7 +4611,11 @@
  	output Q;
  	input D, CK;
  	reg notifier;
@@ -473,7 +623,7 @@
  
  	// Function
  	wire int_fwire_clk, int_fwire_IQ;
-@@ -4411,7 +4577,11 @@
+@@ -4411,7 +4652,11 @@
  	output Q;
  	input D, CK;
  	reg notifier;
@@ -485,7 +635,7 @@
  
  	// Function
  	wire int_fwire_clk, int_fwire_IQ;
-@@ -4448,7 +4618,11 @@
+@@ -4448,7 +4693,11 @@
  	output Q, QB;
  	input D, RB, CK;
  	reg notifier;
@@ -497,7 +647,7 @@
  
  	// Function
  	wire int_fwire_clk, int_fwire_IQ, int_fwire_IQB;
-@@ -4520,7 +4694,11 @@
+@@ -4520,7 +4769,11 @@
  	output Q, QB;
  	input D, RB, CK;
  	reg notifier;
@@ -509,7 +659,7 @@
  
  	// Function
  	wire int_fwire_clk, int_fwire_IQ, int_fwire_IQB;
-@@ -4592,7 +4770,11 @@
+@@ -4592,7 +4845,11 @@
  	output Q, QB;
  	input D, RB, CK;
  	reg notifier;
@@ -521,7 +671,7 @@
  
  	// Function
  	wire int_fwire_clk, int_fwire_IQ, int_fwire_IQB;
-@@ -4664,7 +4846,11 @@
+@@ -4664,7 +4921,11 @@
  	output Q, QB;
  	input D, RB, CK;
  	reg notifier;
@@ -533,7 +683,7 @@
  
  	// Function
  	wire int_fwire_clk, int_fwire_IQ, int_fwire_IQB;
-@@ -4736,7 +4922,11 @@
+@@ -4736,7 +4997,11 @@
  	output Q;
  	input D, CK;
  	reg notifier;
@@ -545,7 +695,7 @@
  
  	// Function
  	wire int_fwire_IQ;
-@@ -4772,7 +4962,11 @@
+@@ -4772,7 +5037,11 @@
  	output Q;
  	input D, CK;
  	reg notifier;
@@ -557,7 +707,7 @@
  
  	// Function
  	wire int_fwire_IQ;
-@@ -4808,7 +5002,11 @@
+@@ -4808,7 +5077,11 @@
  	output Q;
  	input D, CK;
  	reg notifier;
@@ -569,7 +719,7 @@
  
  	// Function
  	wire int_fwire_IQ;
-@@ -4844,7 +5042,11 @@
+@@ -4844,7 +5117,11 @@
  	output Q, QB;
  	input D, RB, CK;
  	reg notifier;
@@ -581,7 +731,7 @@
  
  	// Function
  	wire int_fwire_IQ, int_fwire_IQB, int_fwire_r;
-@@ -4915,7 +5117,11 @@
+@@ -4915,7 +5192,11 @@
  	output Q, QB;
  	input D, RB, CK;
  	reg notifier;
@@ -593,7 +743,7 @@
  
  	// Function
  	wire int_fwire_IQ, int_fwire_IQB, int_fwire_r;
-@@ -4986,7 +5192,11 @@
+@@ -4986,7 +5267,11 @@
  	output Q, QB;
  	input D, RB, CK;
  	reg notifier;
@@ -605,7 +755,7 @@
  
  	// Function
  	wire int_fwire_IQ, int_fwire_IQB, int_fwire_r;
-@@ -5057,7 +5267,11 @@
+@@ -5057,7 +5342,11 @@
  	output Q, QB;
  	input D, RB, CK;
  	reg notifier;

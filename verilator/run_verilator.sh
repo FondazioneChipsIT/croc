@@ -18,7 +18,7 @@ if [[ "$DRYRUN" -eq 1 ]]; then
     export CROC_SKIP_TECH_SETUP=1
 fi
 
-VERILATOR_JOBS="${VERILATOR_JOBS:-4}"
+VERILATOR_JOBS="${VERILATOR_JOBS:-${NUM_THREADS:-2}}"
 if ! [[ "$VERILATOR_JOBS" =~ ^[1-9][0-9]*$ ]]; then
     echo "[ERROR][Verilator] VERILATOR_JOBS must be a positive integer: $VERILATOR_JOBS" >&2
     exit 1

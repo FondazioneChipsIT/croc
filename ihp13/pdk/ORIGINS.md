@@ -28,7 +28,8 @@ If you use the EZ130 8T library, please cite the reference given in
 timing-check signals are only driven by `$setuphold` and `$recrem` in the
 upstream model, which Verilator ignores. The patch
 [`ihp13/patches/0001-add-verilator-ez130-compatibility.patch`](../patches/0001-add-verilator-ez130-compatibility.patch)
-ties them to their inputs under `VERILATOR`.
+ties them to their inputs under `VERILATOR` and replaces the sequential UDPs of
+the `DFFQX*`/`DFFRQX*` flops by behavioral flops (nonblocking assignment).
 `scripts/update_pdk.sh` applies it to the pinned upstream source.
 The runtime setup script does not modify checked-in PDK files.
 

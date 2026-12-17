@@ -185,7 +185,13 @@ proc report_metrics { when {include_erc true} {include_clock_skew false} } {
   report_puts "\n=========================================================================="
   report_puts "$when report_power tt"
   report_puts "--------------------------------------------------------------------------"
-  report_power -corner tt >> $filename
+  # report_power selects the corner with -corner in IIC-OSIC-TOOLS 2026.09 and
+  # with -scene in 2026.04 (define_corners creates scenes of the same name).
+  if {[string match "*-scene*" $sta::cmd_args(report_power)]} {
+    report_power -scene tt >> $filename
+  } else {
+    report_power -corner tt >> $filename
+  }
   report_power_metric -corner tt >> $filename
 
   # TODO these only work to stdout, whereas we want to append to the $filename
