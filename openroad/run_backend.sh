@@ -29,6 +29,8 @@ fi
 # Source environment
 source "../env.sh"
 
+# the GUI (--open) needs a real display: keep the user's Qt platform, or let Qt pick one
+GUI_QT_QPA_PLATFORM="${QT_QPA_PLATFORM-}"
 if [ -z "${QT_QPA_PLATFORM+x}" ]; then
   export QT_QPA_PLATFORM=offscreen
 fi
@@ -111,7 +113,7 @@ open_openroad_script() {
     run_cmd "echo [INFO][OpenROAD] Open the GUI and run $1"
     run_cmd "mkdir -p logs"
     logfile="logs/$(basename -s .tcl $1).log"
-    run_cmd "openroad -gui $1 \
+    run_cmd "QT_QPA_PLATFORM='$GUI_QT_QPA_PLATFORM' openroad -gui $1 \
         -log $logfile \
         2>&1 | TZ=UTC gawk '{ print strftime(\"[%H:%M %Z]\"), \$0 }'"
 }
